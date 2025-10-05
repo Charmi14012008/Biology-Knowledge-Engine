@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Space Biology Knowledge Engine</title>
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      overflow-x: hidden;
+      background: url('shot-by-cerqueira-0o_GEzyargo-unsplash.jpg')
+      no-repeat center center;
+      background-size: cover;
+      z-index:  -2;
+      
+    }
+
+    /* Particle background canvas */
+    #bgCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: -1;
+    }
+
+    header {
+      padding: 30px 20px;
+      text-align: center;
+      background: rgba(0,0,50,0.5);
+      backdrop-filter: blur(5px);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.2rem;
+      color: #00f0ff;
+    }
+
+    header p {
+      margin-top: 5px;
+      font-size: 1rem;
+      color: #a0f0ff;
+    }
+
+    .hero {
+      height: 70vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .hero h2 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      color: #ffd700;
+      text-shadow: 0 0 10px #ffdd55;
+    }
+
+    .search-bar {
+      width: 60%;
+      max-width: 500px;
+      display: flex;
+      box-shadow: 0 0 20px rgba(255,255,255,0.2);
+    }
+
+    .search-bar input {
+      flex: 1;
+      padding: 15px;
+      border: none;
+      border-radius: 30px 0 0 30px;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    .search-bar button {
+      padding: 15px 25px;
+      border: none;
+      background: linear-gradient(45deg, #00f0ff, #ff00ff);
+      color: white;
+      font-size: 1rem;
+      border-radius: 0 30px 30px 0;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .search-bar button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px #ff00ff;
+    }
+
+    .sections {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 40px 20px;
+      gap: 20px;
+    }
+
+    .card {
+      flex: 1;
+      min-width: 200px;
+      max-width: 300px;
+      padding: 20px;
+      background: linear-gradient(135deg, #ff6ec4, #7873f5);
+      border-radius: 20px;
+      text-align: center;
+      transition: 0.3s;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 25px rgba(0,0,0,0.5);
+    }
+
+    .card h3 {
+      margin-top: 0;
+      color: #fff;
+    }
+
+    .card p {
+      color: #f0f0f0;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9rem;
+      background: rgba(0,0,30,0.7);
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="bgCanvas"></canvas>
+
+  <header>
+    <h1>🚀 Space Biology Knowledge Engine</h1>
+    <p>Explore NASA’s 608 Bioscience Studies for Space Exploration</p>
+  </header>
+
+  <section class="hero">
+    <h2>Search the Knowledge Base</h2>
+    <div class="search-bar">
+      <input type="text" placeholder="Search NASA bioscience knowledge...">
+      <button>🔍 Search</button>
+    </div>
+  </section>
+
+  <section class="sections">
+    <div class="card">
+      <h3>🔬 Scientists</h3>
+      <p>Generate new hypotheses using bioscience knowledge.</p>
+    </div>
+    <div class="card">
+      <h3>💼 Managers</h3>
+      <p>Identify opportunities for investment in space biology.</p>
+    </div>
+    <div class="card">
+      <h3>🌍 Mission Architects</h3>
+      <p>Design safer Moon and Mars missions with biology insights.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>Built with ❤️ for Hackathon | Powered by NASA Bioscience Data</p>
+  </footer>
+
+  <script>
+    const canvas = document.getElementById('bgCanvas');
+    const ctx = canvas.getContext('2d');
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+
+    const mouse = { x: width/2, y: height/2 };
+
+    window.addEventListener('resize', () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+    });
+
+    const particles = [];
+    const particleCount = 150;
+
+    for (let i = 0; i < particleCount; i++) {
+      particles.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 2 + 1,
+        dx: (Math.random() - 0.5) * 0.5,
+        dy: (Math.random() - 0.5) * 0.5,
+      });
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+      for (let p of particles) {
+        // Draw particle
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+        ctx.fillStyle = 'rgba(255,255,255,0.8)';
+        ctx.fill();
+
+        // Move particle
+        p.x += p.dx + (mouse.x - p.x) * 0.0005;
+        p.y += p.dy + (mouse.y - p.y) * 0.0005;
+
+        // Wrap around edges
+        if(p.x < 0) p.x = width;
+        if(p.x > width) p.x = 0;
+        if(p.y < 0) p.y = height;
+        if(p.y > height) p.y = 0;
+      }
+      requestAnimationFrame(animate);
+    }
+    animate();
+  </script>
+
+</body>
+</html>
